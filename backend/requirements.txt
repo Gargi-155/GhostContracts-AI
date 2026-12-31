@@ -1,3 +1,5 @@
+--extra-index-url https://download.pytorch.org/whl/cpu
+
 fastapi
 uvicorn
 python-multipart
@@ -5,5 +7,7 @@ pymupdf
 python-docx
 openai
 python-dotenv
+httpx
 numpy
+torch==2.7.1+cpu
 sentence-transformers
