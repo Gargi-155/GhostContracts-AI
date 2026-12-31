@@ -1,0 +1,52 @@
+# Python
+.venv/
+venv/
+backend/.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+
+# Next.js
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+frontend/tsconfig.tsbuildinfo
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+backend/.env
+frontend/.env
+
+# Local databases
+*.db
+*.sqlite
+*.sqlite3
+
+# Generated uploads and files
+uploads/
+backend/uploads/
+frontend/uploads/
+
+# Generated backups
+*.backup
+*.backup-*
+*.bak
+*.old
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Python packaging
+build/
+dist/
+*.egg-info/
