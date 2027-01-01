@@ -5,13 +5,11 @@ export default function Navbar() {
     <header className="site-header">
       <nav className="site-nav" aria-label="Main navigation">
         <Link href="/" className="brand" aria-label="Ghost Contracts home">
-          ghost<span>.</span>
+          <img src="/logo.svg" alt="" width="36" height="36" />
+          <span>Ghost Contracts</span>
         </Link>
-        <div className="nav-links">
-          <Link href="/#how-it-works">The approach</Link>
-        </div>
         <Link href="/workspace" className="nav-cta">
-          Enter workspace <span aria-hidden="true">↗</span>
+          Analyse a contract
         </Link>
       </nav>
     </header>

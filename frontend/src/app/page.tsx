@@ -1,131 +1,149 @@
+"use client";
+
 import Link from "next/link";
+import { useState } from "react";
 import Navbar from "@/components/Navbar";
 
 const steps = [
   {
-    number: "01",
     title: "Bring the agreement",
-    description:
-      "Upload a PDF or Word document. Ghost Contracts extracts the text while keeping the original document close at hand.",
+    description: "Upload a PDF or Word document to begin.",
   },
   {
-    number: "02",
-    title: "See what deserves attention",
-    description:
-      "AI-assisted review surfaces potentially significant clauses, explains the language, and identifies who may carry the risk.",
+    title: "Review the risks",
+    description: "See the clauses that may need attention and why.",
   },
   {
-    number: "03",
-    title: "Move forward with clarity",
-    description:
-      "Use grounded evidence and plain-language explanations to prepare better questions and more informed conversations.",
+    title: "Decide what to ask",
+    description: "Use the findings to prepare clearer questions before signing.",
   },
 ];
 
-function JusticeIllustration() {
-  return (
-    <div className="hero-art" aria-label="Decorative line illustration of the scales of justice" role="img">
-      <div className="hero-art-frame">
-        <span className="hero-art-caption">A clearer view of every clause</span>
-        <svg viewBox="0 0 520 560" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M260 70V410M164 144H356M260 92L164 144L112 250M260 92L356 144L408 250" stroke="currentColor" strokeWidth="3" />
-          <path d="M164 144L112 250M164 144L216 250M356 144L304 250M356 144L408 250" stroke="currentColor" strokeWidth="2" />
-          <path d="M84 250C94 302 234 302 244 250H84ZM276 250C286 302 426 302 436 250H276Z" stroke="currentColor" strokeWidth="3" />
-          <path d="M220 410H300M236 432H284M206 456H314M184 482H336" stroke="currentColor" strokeWidth="3" />
-          <path d="M260 70C246 70 236 59 236 46C236 33 247 22 260 22C273 22 284 33 284 46C284 59 274 70 260 70Z" stroke="currentColor" strokeWidth="3" />
-          <path d="M260 410C224 410 194 430 184 482H336C326 430 296 410 260 410Z" stroke="currentColor" strokeWidth="3" />
-          <path d="M130 330C154 350 190 360 224 360M390 330C366 350 330 360 296 360" stroke="currentColor" strokeWidth="1.5" strokeDasharray="5 8" />
-          <circle cx="260" cy="144" r="7" fill="currentColor" />
-          <path d="M70 520H450M92 536H428" stroke="currentColor" strokeWidth="1.5" />
-        </svg>
-        <span className="hero-art-seal">GC</span>
-      </div>
-    </div>
-  );
-}
-
 export default function Home() {
+  const [revealed, setRevealed] = useState(false);
+
   return (
-    <main className="min-h-screen overflow-hidden">
+    <main className="landing-page">
       <Navbar />
 
-      <section className="editorial-hero">
-        <div className="editorial-hero-inner">
-          <div className="hero-copy">
-            <p className="eyebrow"><span className="eyebrow-rule" /> Contract intelligence, considered</p>
-            <h1>
-              Clarity in every clause.
-              <br />
-              <em>Confidence in every decision.</em>
-            </h1>
-            <p className="hero-description">
-              A more thoughtful way to understand your agreements. Discover
-              potentially risky terms, see who they affect, and approach your
-              next decision with greater clarity.
-            </p>
-            <div className="hero-actions">
-              <Link href="/workspace" className="button-primary">
-                Analyse a contract <span aria-hidden="true">↗</span>
-              </Link>
-              <Link href="#how-it-works" className="button-text">
-                Discover how it works <span aria-hidden="true">→</span>
-              </Link>
-            </div>
-            <div className="hero-footnote">
-              <span>AI-assisted review</span>
-              <span className="footnote-dot" />
-              <span>Evidence-led findings</span>
-              <span className="footnote-dot" />
-              <span>PDF &amp; DOCX</span>
+      <section className="landing-hero">
+        <div className="landing-hero-inner">
+          <h1>See what your contract isn&apos;t telling you.</h1>
+
+          <div className={`sample-agreement ${revealed ? "sample-agreement-revealed" : ""}`}>
+            <div className="sample-document">
+              <div className="sample-document-top">
+                <span className="sample-document-label">Sample agreement</span>
+                <span className="sample-document-page">SERVICE AGREEMENT</span>
+              </div>
+              <h2>Service Agreement</h2>
+              <p className="sample-document-intro">Selected terms and conditions</p>
+
+              <section className="sample-clause">
+                <h3>4. Liability</h3>
+                <p>
+                  The Service Provider&apos;s{" "}
+                  <mark className={revealed ? "risk-highlight is-visible" : "risk-highlight"}>
+                    total liability under this Agreement shall be unlimited
+                  </mark>
+                  .
+                </p>
+                {revealed && (
+                  <aside className="sample-margin-note">
+                    No cap on damages. Ask for a defined limit.
+                  </aside>
+                )}
+              </section>
+
+              <section className="sample-clause">
+                <h3>7. Termination</h3>
+                <p>
+                  Either party may terminate this Agreement by giving{" "}
+                  <mark className={revealed ? "risk-highlight is-visible" : "risk-highlight"}>
+                    written notice at any time, without a cure period
+                  </mark>
+                  .
+                </p>
+                {revealed && (
+                  <aside className="sample-margin-note">
+                    No opportunity to fix a breach before termination.
+                  </aside>
+                )}
+              </section>
+
+              <section className="sample-clause">
+                <h3>9. Indemnity</h3>
+                <p>
+                  The Client shall{" "}
+                  <mark className={revealed ? "risk-highlight is-visible" : "risk-highlight"}>
+                    indemnify the Provider against all claims and losses
+                  </mark>
+                  .
+                </p>
+                {revealed && (
+                  <aside className="sample-margin-note">
+                    Broad, one-way indemnity. Narrow the scope and add limits.
+                  </aside>
+                )}
+              </section>
+
+              {revealed && (
+                <section className="sample-missing-protection">
+                  <span>Missing protection</span>
+                  <p>
+                    Neither party is required to notify the other promptly of a
+                    security incident or cooperate in its investigation.
+                  </p>
+                </section>
+              )}
+
+              <div className="sample-document-signoff">
+                <span>Sample extract · Illustrative wording only</span>
+                <span>Page 1 of 1</span>
+              </div>
             </div>
           </div>
-          <JusticeIllustration />
-        </div>
-        <div className="hero-bottomline">
-          <span>Understand the agreement beyond the fine print.</span>
-          <span>01 / 03</span>
+
+          <button
+            type="button"
+            className="show-hidden-button"
+            aria-expanded={revealed}
+            onClick={() => setRevealed((current) => !current)}
+          >
+            {revealed ? "Hide what’s hidden" : "Show what’s hidden"}
+          </button>
+          <Link href="/workspace" className="landing-primary-button">
+            Analyse a contract
+          </Link>
         </div>
       </section>
 
-      <section id="how-it-works" className="editorial-section process-section">
-        <div className="section-intro">
-          <p className="eyebrow"><span className="eyebrow-rule" /> The process</p>
-          <h2>A considered approach<br /><em>to every agreement.</em></h2>
-          <p>
-            Contract review should feel less like deciphering and more like
-            understanding. Ghost Contracts brings the important details into
-            focus, one step at a time.
-          </p>
-        </div>
-        <div className="process-grid">
-          {steps.map((step) => (
-            <article key={step.number} className="process-item">
-              <span className="process-number">{step.number}</span>
-              <div className="process-line" />
-              <h3>{step.title}</h3>
-              <p>{step.description}</p>
-            </article>
-          ))}
+      <section id="how-it-works" className="landing-process">
+        <div className="landing-section-inner">
+          <h2>How it works</h2>
+          <div className="landing-steps">
+            {steps.map((step, index) => (
+              <article className="landing-step" key={step.title}>
+                <span className="step-index">{index + 1}</span>
+                <h3>{step.title}</h3>
+                <p>{step.description}</p>
+              </article>
+            ))}
+          </div>
+
         </div>
       </section>
-
 
       <footer className="site-footer">
-        <div className="footer-main">
-          <div>
-            <Link href="/" className="brand brand-footer">ghost<span>.</span></Link>
-            <p className="footer-tagline">A clearer perspective on contracts.</p>
-          </div>
-          <div className="footer-links">
-            <Link href="#how-it-works">How it works</Link>
-            <Link href="/workspace">Workspace</Link>
-            <Link href="/workspace">Analyse a contract</Link>
-          </div>
+        <div className="footer-brand">
+          <Link href="/" className="brand">
+            <img src="/logo.svg" alt="" width="32" height="32" />
+            <span>Ghost Contracts</span>
+          </Link>
         </div>
-        <div className="footer-bottom">
-          <span>© {new Date().getFullYear()} Ghost Contracts</span>
-          <span>AI-assisted contract review. Not a substitute for legal advice.</span>
-        </div>
+        <p className="footer-disclaimer">
+          AI-assisted contract review. Not a substitute for legal advice.
+        </p>
       </footer>
     </main>
   );

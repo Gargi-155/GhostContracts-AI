@@ -299,6 +299,11 @@ export default function ContractUpload() {
     (finding) => finding.severity.toLowerCase() === "low"
   ).length;
 
+  const sortedAiFindings = [...aiFindings].sort((a, b) => {
+    const rank: Record<string, number> = { high: 0, medium: 1, low: 2 };
+    return (rank[a.severity.toLowerCase()] ?? 3) - (rank[b.severity.toLowerCase()] ?? 3);
+  });
+
   const sectionsWithFindings = coverage.filter(
     (item) => item.status === "finding"
   ).length;
@@ -310,8 +315,9 @@ export default function ContractUpload() {
   return (
     <div className="gc-workspace">
       <aside className="workspace-sidebar">
-        <a href="/" className="workspace-brand">
-          ghost<span>.</span>
+        <a href="/" className="workspace-brand" aria-label="Ghost Contracts home">
+          <img src="/logo.svg" alt="" width="36" height="36" />
+          <span>Ghost Contracts</span>
         </a>
 
         <div className="workspace-sidebar-section">
@@ -328,10 +334,6 @@ export default function ContractUpload() {
         </div>
 
         <div className="workspace-sidebar-bottom">
-          <span className="workspace-sidebar-caption">
-            A clearer perspective on contracts.
-          </span>
-
           <a href="/" className="workspace-back-link">
             ← Back to website
           </a>
@@ -341,15 +343,9 @@ export default function ContractUpload() {
       <main className="workspace-main">
         <header className="workspace-topbar">
           <div>
-            <span className="workspace-breadcrumb">
-              GHOST CONTRACTS / WORKSPACE
-            </span>
             <h1>Contract review</h1>
           </div>
 
-          <a href="/" className="workspace-website-link">
-            Visit website ↗
-          </a>
         </header>
 
         <div className="workspace-content">
@@ -384,7 +380,6 @@ export default function ContractUpload() {
                   </p>
                 </div>
 
-                <span className="upload-index">01</span>
               </div>
 
               <input
@@ -401,7 +396,7 @@ export default function ContractUpload() {
                 }`}
               >
                 <div className="upload-icon" aria-hidden="true">
-                  ↑
+                  <img src="/logo.svg" alt="" width="42" height="42" />
                 </div>
 
                 {selectedFile ? (
@@ -432,7 +427,6 @@ export default function ContractUpload() {
                         {uploading
                           ? "Reviewing agreement..."
                           : "Begin analysis"}
-                        <span aria-hidden="true">↗</span>
                       </button>
                     </div>
                   </>
@@ -638,26 +632,21 @@ export default function ContractUpload() {
                       </div>
                     )}
 
+                    {aiFindings.length > 0 && (
+                      <p className="gc-severity-legend">
+                        <span>{highCount} high</span>
+                        <span>{mediumCount} medium</span>
+                        <span>{lowCount} low</span>
+                      </p>
+                    )}
+
                     {aiFindings.length === 0 ? (
                       <p className="gc-review-empty">
                         No AI findings were returned for this document.
                       </p>
                     ) : (
                       <div className="gc-summary-findings">
-                        {[...aiFindings]
-                          .sort((a, b) => {
-                            const rank: Record<string, number> = {
-                              high: 0,
-                              medium: 1,
-                              low: 2,
-                            };
-
-                            return (
-                              (rank[a.severity.toLowerCase()] ?? 3) -
-                              (rank[b.severity.toLowerCase()] ?? 3)
-                            );
-                          })
-                          .map((finding, index) => (
+                        {sortedAiFindings.map((finding, index) => (
                             <article
                               className="gc-summary-finding"
                               key={`${finding.title}-${index}`}
@@ -717,7 +706,7 @@ export default function ContractUpload() {
                       </div>
                     ) : (
                       <div className="findings-list">
-                        {aiFindings.map((finding, index) => (
+                        {sortedAiFindings.map((finding, index) => (
                           <article
                             key={`${finding.title}-${index}`}
                             className="finding-card"
@@ -744,7 +733,7 @@ export default function ContractUpload() {
                             <div className="finding-content">
                               <div className="finding-block">
                                 <span className="finding-label">
-                                  RISK CLASSIFICATION
+                                  Risk type
                                 </span>
 
                                 <p>
@@ -754,7 +743,7 @@ export default function ContractUpload() {
 
                               <div className="finding-block">
                                 <span className="finding-label">
-                                  AFFECTED PARTY
+                                  Affected party
                                 </span>
 
                                 <p>{finding.affected_party}</p>
@@ -762,7 +751,7 @@ export default function ContractUpload() {
 
                               <div className="finding-block">
                                 <span className="finding-label">
-                                  CONFIDENCE
+                                  Confidence
                                 </span>
 
                                 <p>{finding.confidence}</p>
@@ -770,7 +759,7 @@ export default function ContractUpload() {
 
                               <div className="finding-block">
                                 <span className="finding-label">
-                                  SUPPORTING EVIDENCE
+                                  Supporting evidence
                                 </span>
 
                                 {finding.evidence.map((item, evidenceIndex) => (
@@ -793,7 +782,7 @@ export default function ContractUpload() {
 
                               <div className="finding-explanation">
                                 <span className="finding-label">
-                                  WHY IT MATTERS
+                                  Why it matters
                                 </span>
 
                                 <p>{finding.explanation}</p>
@@ -801,15 +790,15 @@ export default function ContractUpload() {
 
                               <div className="finding-explanation">
                                 <span className="finding-label">
-                                  LEGAL ASSESSMENT
+                                  Legal assessment
                                 </span>
 
                                 <p>{finding.legal_assessment}</p>
                               </div>
 
-                              <div className="finding-explanation">
+                              <div className="finding-explanation finding-recommendation">
                                 <span className="finding-label">
-                                  RECOMMENDED ACTION
+                                  Recommended action
                                 </span>
 
                                 <p>{finding.recommendation}</p>
@@ -854,7 +843,7 @@ export default function ContractUpload() {
                         No section coverage information was returned.
                       </p>
                     ) : (
-                      <div className="gc-summary-findings">
+                      <div className="gc-summary-findings gc-coverage-items">
                         {coverage.map((item, index) => (
                           <article
                             className="gc-summary-finding"
@@ -943,7 +932,7 @@ export default function ContractUpload() {
                             <div className="finding-content">
                               <div className="finding-explanation">
                                 <span className="finding-label">
-                                  RECOMMENDATION
+                                  Recommendation
                                 </span>
 
                                 <p>{item.recommendation}</p>
@@ -1033,7 +1022,7 @@ export default function ContractUpload() {
                 {showExtractedText && (
                   <div className="extracted-text-panel">
                     <div className="extracted-text-heading">
-                      <span>EXTRACTED TEXT</span>
+                      <span>Extracted text</span>
                       <span>
                         {result.extracted_text.length.toLocaleString()}{" "}
                         characters
